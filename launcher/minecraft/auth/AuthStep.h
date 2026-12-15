@@ -1,0 +1,58 @@
+#pragma once
+#include <QList>
+#include <QObject>
+#include <memory>
+#include <utility>
+
+#include "QObjectPtr.h"
+#include "minecraft/auth/AccountData.h"
+
+/**
+ * Enum for describing the state of the current task.
+ * Used by the getStateMessage function to determine what the status message should be.
+ */
+enum class AccountTaskState {
+    STATE_CREATED,
+    STATE_WORKING,
+    STATE_SUCCEEDED,
+    STATE_DISABLED,     //!< MSA Client ID has changed. Tell user to reloginn
+    STATE_FAILED_SOFT,  //!< soft failure. authentication went through partially
+    STATE_FAILED_HARD,  //!< hard failure. main tokens are invalid
+    STATE_FAILED_GONE,  //!< hard failure. main tokens are invalid, and the account no longer exists
+    STATE_OFFLINE       //!< soft failure. authentication failed in the first step in a 'soft' way
+};
+
+class AuthStep : public QObject {
+    Q_OBJECT
+
+   public:
+    using Ptr = shared_qobject_ptr<AuthStep>;
+
+    explicit AuthStep(AccountData* data) : QObject(nullptr), m_data(data) {};
+    virtual ~AuthStep() noexcept = default;
+
+    virtual QString describe() = 0;
+
+    // Steps use deleteLater(), so a queued reply can outlive its AuthFlow.
+    // Keep the private candidate alive until the last deferred step dies.
+    void retainAccountData(std::shared_ptr<AccountData> data)
+    {
+        Q_ASSERT(data.get() == m_data);
+        if (data.get() == m_data) {
+            m_accountDataOwner = std::move(data);
+        }
+    }
+
+   public slots:
+    virtual void perform() = 0;
+    virtual void abort() {}
+
+   signals:
+    void finished(AccountTaskState resultingState, QString message);
+
+   protected:
+    AccountData* m_data;
+
+   private:
+    std::shared_ptr<AccountData> m_accountDataOwner;
+};

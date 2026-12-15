@@ -1,0 +1,12 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+    <qresource prefix="/documents">
+        <file>../../../COPYING.md</file>
+    <file>credits.html</file>
+    </qresource>
+    <qresource prefix="/deep-freeze-legal">
+        <file alias="privacy.md">../../../PRIVACY.md</file>
+        <file alias="service-terms.md">../../../SERVICE-TERMS.md</file>
+    </qresource>
+</RCC>
+

@@ -1,0 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-only
+#include "PreinstalledPackConfig.h"
+
+QByteArray DeepFreezePreinstall::manifestSha256()
+{
+    return QByteArrayLiteral("@Launcher_DEEP_FREEZE_PACK_SHA256@");
+}

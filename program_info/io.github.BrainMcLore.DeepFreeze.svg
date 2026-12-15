@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 32 32" role="img">
+  <title>Deep Freeze</title>
+  <path fill="#C1FDFF" d="M16 1 2 10 16 13Z"/>
+  <path fill="#5BE5F4" d="M16 1 30 10 16 13Z"/>
+  <path fill="#35D3EF" d="M2 10 16 13 9 22Z"/>
+  <path fill="#2193D5" d="M2 10 2 21 9 22Z"/>
+  <path fill="#2DB4E4" d="M9 22 16 13 16 31Z"/>
+  <path fill="#1677BD" d="M2 21 9 22 16 31Z"/>
+  <path fill="#379DED" d="M30 10 16 13 16 31Z"/>
+  <path fill="#3C5EBD" d="M30 10 30 21 16 31Z"/>
+</svg>

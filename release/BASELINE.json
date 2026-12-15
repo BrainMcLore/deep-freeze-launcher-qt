@@ -1,0 +1,13 @@
+{
+  "application": "Deep Freeze Qt",
+  "upstream": {
+    "name": "Prism Launcher",
+    "version": "12.0.0",
+    "commit": "9e44e925e7c8b16e2935de3e6878483afef8b032",
+    "url": "https://github.com/PrismLauncher/PrismLauncher"
+  },
+  "verified_clean_qt6_source_archive_sha256": "9e0787fc2510a85b01cdac7923dcb01a151efd3fd4e9de4b69bcd97f3a57405f",
+  "extracted_app_files": 1986,
+  "active_public_workflows": false,
+  "state": "local staging only; not a public release"
+}
