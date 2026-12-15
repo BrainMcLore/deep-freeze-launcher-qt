@@ -44,22 +44,54 @@ def emit(source, out):
     settings_file.write_text("// Settings adapted from launcher/Application.cpp (see shadow source header).\n" +
                              "\n".join(settings) + "\n", encoding="utf-8")
     register = boot.split("    // Commandline parsing\n", 1)[1].split("    parser.process(arguments());", 1)[0]
-    start_guard = "    // error if --launch is missing with --server or --profile\n"
+    start_guard = "    // Account selectors are not standalone operations.\n"
     if boot.count(start_guard) != 1 or register.count("parser.addOptions(") != 1:
         raise ValueError("Unrecognized CLI argument registrations/guard")
     guard = boot.split(start_guard, 1)[1].split("        std::cerr", 1)[0]
-    expected = ("m_serverToJoin", "m_worldToJoin", "m_profileToUse", "m_launchOffline", "m_instanceIdToLaunch")
-    if set(re.findall(r"\bm_\w+", guard)) != set(expected) or guard.count("if (") != 1 or not guard.rstrip().endswith("{"):
+    expected_guard = (
+        "    if ((!m_serverToJoin.isEmpty() || !m_worldToJoin.isEmpty() || !m_profileToUse.isEmpty() ||\n"
+        "         !m_localAccountReferenceToUse.isEmpty() || m_launchOffline) && m_instanceIdToLaunch.isEmpty()) {\n"
+    )
+    if guard != expected_guard:
         raise ValueError("Unrecognized CLI argument combination check")
+
+    # Mirror only the audited, pure selector block. The production error
+    # handler is deliberately not copied; shadow parsing exits with false.
+    selector = (
+        '    const auto legacyProfile = parser.value("profile");\n'
+        '    const auto localReference = parser.value("local-account-id");\n'
+        '    const auto selector = LocalAccountReference::select(\n'
+        '        parser.isSet("local-account-id") ? std::optional<QStringView>(QStringView(localReference)) : std::nullopt,\n'
+        '        parser.isSet("profile") ? std::optional<QStringView>(QStringView(legacyProfile)) : std::nullopt);\n'
+    )
+    assign_selector = (
+        '    if (selector->kind == LocalAccountReference::SelectorKind::LocalReference) {\n'
+        '        m_localAccountReferenceToUse = selector->value;\n'
+        '    } else if (selector->kind == LocalAccountReference::SelectorKind::LegacyName) {\n'
+        '        m_profileToUse = selector->value;\n'
+        '    }\n'
+    )
+    reject_selector = (
+        '    if (!selector) {\n'
+        '        std::cerr << "Provide exactly one valid account selector.\\n";\n'
+        '        m_status = Application::Failed;\n'
+        '        return;\n'
+        '    }\n'
+    )
+    if boot.count(selector + reject_selector + assign_selector) != 1:
+        raise ValueError("Unrecognized CLI account selector validation")
     definitions = (
         '    const auto m_serverToJoin = parser.value("server");\n'
         '    const auto m_worldToJoin = parser.value("world");\n'
-        '    const auto m_profileToUse = parser.value("profile");\n'
         '    const auto m_launchOffline = parser.isSet("offline");\n'
         '    const auto m_instanceIdToLaunch = parser.value("launch");\n'
+        '    QString m_profileToUse;\n'
+        '    QString m_localAccountReferenceToUse;\n'
+        + selector + '    if (!selector) return false;\n' + assign_selector
     )
     qa_cli = out.parent / "QaCommandline.inc"
     qa_cli.write_text("// Adapted from the Prism Application.cpp startup parser (see generated shadow source).\n"
+                      '#include "minecraft/auth/LocalAccountReference.h"\n'
                       "inline bool parseQaLaunchShape(const QStringList& arguments)\n{\n"
                       "    const QLatin1String g_liveCheckFile(\"live.check\");\n"
                       + register + "    if (!parser.parse(arguments)) return false;\n"

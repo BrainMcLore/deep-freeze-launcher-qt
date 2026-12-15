@@ -7,6 +7,7 @@ installation, dependency download, signing or publication.
 [CmdletBinding()]
 param(
     [ValidateSet('Generic','Official')][string]$Profile='Generic',
+    [switch]$FileLinkBoundary,
     [Parameter(Mandatory)][string]$QtSdk,
     [Parameter(Mandatory)][string]$PythonExe,
     [Parameter(Mandatory)][string]$LegalStage,
@@ -22,10 +23,13 @@ $source=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\..')).Path
 if(-not(Test-Path -LiteralPath (Join-Path $source 'release/BASELINE.json'))){throw 'Wrong source tree'}
 $private=(Get-Item -LiteralPath (Join-Path $source 'build-private') -Force).FullName
 $tag=if($Profile -eq 'Official'){'app-official'}else{'app'}
-$raw=Join-Path $private "$tag-runtime-stage"
+if($FileLinkBoundary -and $Profile -ne 'Official'){throw 'The incremental file-link retest suffix is official-only'}
+$suffix=if($FileLinkBoundary){'-filelink-boundary'}else{''}
+$raw=Join-Path $private "$tag-runtime-stage$suffix"
 $cache=Join-Path $private "$tag-msvc/CMakeCache.txt"
 $mode=if($Profile -eq 'Official'){'offline-official-id-not-published'}else{'offline-generic-not-for-distribution'}
-$closure=Join-Path $private $(if($Profile -eq 'Official'){'r7-official-setup-candidate'}else{'r7-offline-setup-candidate'})
+$label=if($FileLinkBoundary){'r7-official-setup-boundary-candidate'}elseif($Profile -eq 'Official'){'r7-official-setup-candidate'}else{'r7-offline-setup-candidate'}
+$closure=Join-Path $private $label
 if(Test-Path -LiteralPath $closure){throw 'Use a fresh candidate directory; never overlay an old artifact'}
 function StrictLeaf([string]$Path){
     $f=Get-Item -LiteralPath $Path -Force

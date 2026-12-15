@@ -93,6 +93,13 @@ void checkCliAccountEntry()
     // Pure syntax only: no parsing reaches selecting an actual instance,
     // resolving a host, choosing a profile, or dispatching a launch.
     expect(parse({"--launch", "qa-alpha", "--profile", "qa-placeholder"}), "ordinary CLI grammar drifted");
+    const auto local = LocalAccountReference::create(); // generated syntax only, never looked up
+    expect(parse({"--launch", "qa-alpha", "--local-account-id", local}), "valid local selector syntax was rejected");
+    expect(!parse({"--local-account-id", local}), "local selector without --launch was accepted");
+    expect(!parse({"--launch", "qa-alpha", "--local-account-id", "qa-not-a-reference"}), "malformed local selector was accepted");
+    expect(!parse({"--launch", "qa-alpha", "--local-account-id="}), "explicit empty local selector was accepted");
+    expect(!parse({"--launch", "qa-alpha", "--local-account-id", local, "--profile", "qa-placeholder"}),
+           "mixed legacy and local account selectors were accepted");
 }
 
 void checkApiPage(Application& app, PageContainer& container)

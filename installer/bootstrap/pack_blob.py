@@ -144,7 +144,7 @@ def build(args):
     if actual_leaves != set(rows) or actual_folders != folders:
         raise ValueError("unexpected setup tree content")
     required = {"DeepFreezeSetup.exe", "Qt6Core.dll", "Qt6Gui.dll", "Qt6Widgets.dll", "qt.conf",
-                "payload/manifest.json", "payload/deepfreeze.exe"}
+                "payload/manifest.json", "payload/deepfreeze.exe", "payload/qtlogging.ini"}
     if not required.issubset(rows) or any(rows[p][0] <= 0 for p in required):
         raise ValueError("missing setup closure")
     if rows["qt.conf"][0] > 128:

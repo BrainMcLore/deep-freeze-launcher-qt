@@ -440,7 +440,7 @@ def approved_source(raw):
         chosen = direct if direct is not None else nested
         if chosen is not None:
             result[allowed] = chosen
-    needed = QT_MIN | JARS | {"platforms/qwindows.dll", "deepfreeze.exe"}
+    needed = QT_MIN | JARS | {"platforms/qwindows.dll", "deepfreeze.exe", "qtlogging.ini"}
     if not needed.issubset(result):
         fail("required raw stage files missing")
     return result
@@ -490,7 +490,7 @@ def app_local(args):
     release_files = rows(obj, {"format", "version", "files"}, payload_path)
     if not isinstance(obj["version"], str) or not VERSION.fullmatch(obj["version"]):
         fail("invalid reviewed payload version")
-    if not (QT_MIN | JARS | LEGAL_REQUIRED | {"qt.conf", "platforms/qwindows.dll", "deepfreeze.exe"}).issubset(release_files):
+    if not (QT_MIN | JARS | LEGAL_REQUIRED | {"qt.conf", "qtlogging.ini", "platforms/qwindows.dll", "deepfreeze.exe"}).issubset(release_files):
         fail("reviewed private payload is incomplete")
     exact_tree(payload, {*release_files, "manifest.json"})
     qt_obj, _ = bounded_json(args.qt_receipt, args.qt_receipt_sha256)
