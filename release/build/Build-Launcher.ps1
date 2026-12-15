@@ -98,7 +98,7 @@ switch($Step){
         $flags=Get-Content -LiteralPath (Join-Path $build 'CMakeCache.txt')
         # The launcher and test executable both use whole-program optimization
         # on MSVC. Link them sequentially to reduce peak resident memory.
-        & $cmake --build $build --target DeepFreeze DeepFreeze_filelink --parallel $Parallel
+        & $cmake --build $build --target DeepFreeze DeepFreeze_filelink NewLaunch NewLaunchLegacy JavaCheck --parallel $Parallel
         if($LASTEXITCODE){exit $LASTEXITCODE}
         if($flags -ccontains 'BUILD_TESTING:BOOL=ON'){
             & $cmake --build $build --target LauncherTests --parallel $Parallel
