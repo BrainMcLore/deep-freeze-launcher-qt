@@ -1,46 +1,25 @@
 # Deep Freeze Launcher
 
-Deep Freeze is an independent native Qt launcher for Minecraft Java Edition,
-built on [Prism Launcher 12.0.0](https://github.com/PrismLauncher/PrismLauncher/tree/9e44e925e7c8b16e2935de3e6878483afef8b032).
-It is not official Minecraft, Microsoft, Mojang or Prism software. The public
-release is a work in progress; this repository snapshot alone is not a
-published installer or a claim about sign-in or gameplay.
+Deep Freeze is an independent native Qt launcher for licensed Minecraft: Java Edition, built on [Prism Launcher 12.0.0](https://github.com/PrismLauncher/PrismLauncher/tree/9e44e925e7c8b16e2935de3e6878483afef8b032). It is not official Minecraft, Microsoft, Mojang or Prism software.
 
-## Windows
+[Download site](https://brainmclore.github.io/deep-freeze-launcher-qt/) | [Russian](https://brainmclore.github.io/deep-freeze-launcher-qt/ru.html) | [GitHub Release v0.7.0](https://github.com/BrainMcLore/deep-freeze-launcher-qt/releases/tag/v0.7.0)
 
-The staged setup is native Qt, per-user, and does not request administrator
-rights. Its application files and ordinary data live separately. The
-installer is designed not to open or move an existing Prism installation,
-start Java or the game, or overwrite another product's folder. An offline
-setup preview is not the final public installer. Do not disable SmartScreen
-or install unsigned artifacts from a source you do not trust.
+## Windows installation
 
-In an authorized sign-in-enabled build, Accounts > Add Microsoft opens
-device-code sign-in. You enter the code yourself on Microsoft's site. A
-Minecraft Java entitlement is still required. The default developer profile
-does not embed a Microsoft Application ID or third-party provider key.
-Official binaries require a separate explicit approved release profile.
+Download **DeepFreezeSetup.exe** from the release for native Windows x64. Setup installs per user without administrator rights, keeps ordinary data separately, and does not migrate an existing Prism installation. The setup and launcher do not install Java automatically.
 
-See [privacy](PRIVACY.md), [connected-service terms](SERVICE-TERMS.md),
-[Windows build documentation](release/REPRODUCE-WINDOWS.md), and
-[release gates](release/GATES.md). Contact the project privately at vovayltra123@gmail.com for support or privacy
-questions. Do not post personal information to a public issue tracker.
+The installer is **unsigned**. Compare its SHA-256 with the published checksum. If Windows blocks it, do not disable its protections. If Setup reports a missing runtime, use the [official Microsoft Visual C++ Redistributable x64](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist).
 
-## Instances and local import
+In the launcher, **Accounts > Add Microsoft** opens device-code sign-in. Enter the code personally on Microsoft's verification page. A valid Minecraft Java licence and compatible Java runtime are required. The default developer build does not embed a Microsoft application ID or third-party provider key.
 
-The launcher and setup ship without a modpack, third-party mod JARs, or
-Minecraft game binaries. Use Add Instance to create a clean Minecraft/Fabric
-instance or to import a pack you already have. A modpack's terms and
-compatibility are separate from the launcher. Keep personal configurations,
-worlds, servers and account data out of anything you share.
+The launcher and setup contain no modpack, third-party mod JARs, or Minecraft game binaries. **Add Instance** can create a clean Minecraft/Fabric instance or import a pack you already have.
+
+## Privacy and support
+
+Read the [privacy statement](https://brainmclore.github.io/deep-freeze-launcher-qt/privacy.html) and [connected-service terms](https://brainmclore.github.io/deep-freeze-launcher-qt/terms.html). Contact the project privately at vovayltra123@gmail.com. Do not send passwords, device codes, account files, or unredacted logs.
 
 ## Source and credits
 
-Deep Freeze fork changes are maintained by BrainMcLore. Preserve the original
-copyright, attribution, licences and notices of Prism Launcher, PolyMC,
-MultiMC and third-party components. See [COPYING](COPYING.md),
-[GPL-3.0-only text](LICENSE), and the
-[original upstream readme](release/PRISM-UPSTREAM-README.md). Release assets
-must be accompanied by the exact corresponding source and build/install
-instructions for that revision; a portable file or a prior source ZIP is not
-the source of a later installer.
+The release supplies the matching versioned application source, dependency source archives, checksums and [Windows build instructions](release/REPRODUCE-WINDOWS.md). The optional official build configuration is supplied as a separate release asset, not stored in the repository.
+
+Deep Freeze changes maintained by BrainMcLore. Original Prism Launcher, PolyMC, MultiMC and third-party authors retain their respective credits and licences. See [COPYING](COPYING.md), [GPL-3.0-only text](LICENSE), and [Prism upstream attribution](release/PRISM-UPSTREAM-README.md).
