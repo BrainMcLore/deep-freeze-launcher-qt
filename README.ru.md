@@ -4,9 +4,9 @@
 
 <p align="center"><strong>Отдельные сборки Minecraft Java Edition в одном нативном лаунчере для Windows.</strong></p>
 <p align="center">
-  <a href="https://github.com/BrainMcLore/deep-freeze-launcher-qt/releases/download/v0.7.0/DeepFreezeSetup.exe"><strong>↓ Скачать v0.7.0</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/BrainMcLore/deep-freeze-launcher-qt/releases/download/v0.8.0/DeepFreezeSetup.exe"><strong>↓ Скачать v0.8.0</strong></a> &nbsp;·&nbsp;
   <a href="https://brainmclore.github.io/deep-freeze-launcher-qt/ru.html">Сайт</a> &nbsp;·&nbsp;
-  <a href="https://github.com/BrainMcLore/deep-freeze-launcher-qt/releases/tag/v0.7.0">Релиз и исходники</a> &nbsp;·&nbsp;
+  <a href="https://github.com/BrainMcLore/deep-freeze-launcher-qt/releases/tag/v0.8.0">Релиз и исходники</a> &nbsp;·&nbsp;
   <a href="README.md">English</a>
 </p>
 
@@ -26,7 +26,7 @@ Deep Freeze — независимый Qt-форк [Prism Launcher 12.0.0](https
 
 ## Первый запуск
 
-1. Скачай [`DeepFreezeSetup.exe`](https://github.com/BrainMcLore/deep-freeze-launcher-qt/releases/download/v0.7.0/DeepFreezeSetup.exe) для Windows 10 1809 и новее или Windows 11 (x64).
+1. Скачай [`DeepFreezeSetup.exe`](https://github.com/BrainMcLore/deep-freeze-launcher-qt/releases/download/v0.8.0/DeepFreezeSetup.exe) для Windows 10 1809 и новее или Windows 11 (x64).
 2. Открой **Deep Freeze Launcher → Аккаунты → Добавить Microsoft**. Вводи код только на странице Microsoft. Нужна лицензия Minecraft Java Edition.
 3. Нажми **Добавить сборку**, чтобы создать Vanilla/Fabric или импортировать свой архив. Подбери Java под версию игры.
 
@@ -34,15 +34,15 @@ Deep Freeze — независимый Qt-форк [Prism Launcher 12.0.0](https
 > Установщик **без цифровой подписи**. Если Windows его блокирует, не отключай защиту. Если установщик сообщит, что не хватает библиотек, скачай [Visual C++ Redistributable x64 у Microsoft](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist).
 
 <details>
-<summary>Контрольная сумма установщика v0.7.0 (SHA-256)</summary>
+<summary>Контрольная сумма установщика v0.8.0 (SHA-256)</summary>
 
-`417294078d58f64911e88a9115b2d7054794f4b0c3820e552f42abd3a8aa5e8d`
+`128a5520266c02641d056eb0d480e76ddc4a33b429cdc24db59ff07c2901fe8a`
 
 </details>
 
 ## Исходники и авторство
 
-В [релизе](https://github.com/BrainMcLore/deep-freeze-launcher-qt/releases/tag/v0.7.0) доступны соответствующие исходники, исходники зависимостей, контрольные суммы и конфигурация официальной сборки. В обычной сборке из репозитория Client ID Microsoft не встроен. См. [инструкцию по сборке Windows](release/REPRODUCE-WINDOWS.md).
+В [релизе](https://github.com/BrainMcLore/deep-freeze-launcher-qt/releases/tag/v0.8.0) доступны соответствующие исходники, исходники зависимостей, контрольные суммы и конфигурация официальной сборки. В обычной сборке из репозитория Client ID Microsoft не встроен. См. [инструкцию по сборке Windows](release/REPRODUCE-WINDOWS.md).
 
 Изменения Deep Freeze поддерживает **BrainMcLore**. Авторство и лицензии Prism Launcher, PolyMC, MultiMC и сторонних компонентов сохранены: [COPYING](COPYING.md), [GPL-3.0-only](LICENSE), [авторство исходного проекта](release/PRISM-UPSTREAM-README.md). Deep Freeze не является официальным продуктом Minecraft и не связан с Mojang, Microsoft или проектом Prism Launcher.
 
