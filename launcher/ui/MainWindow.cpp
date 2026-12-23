@@ -1033,7 +1033,7 @@ void MainWindow::resizeLibrary()
 {
     if (!m_libraryHeader || !m_deepFreezeMode)
         return;
-    m_libraryLogo->setPixmap(DeepFreezeArt::logo(34, m_libraryLogo->devicePixelRatioF()));
+    m_libraryLogo->setPixmap(APPLICATION->logo().pixmap(QSize(34, 34), m_libraryLogo->devicePixelRatioF()));
     updateLibraryIcons();
     const auto compact = width() < 900;
     const auto outer = compact ? 15 : 28;

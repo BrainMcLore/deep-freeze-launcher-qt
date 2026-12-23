@@ -86,11 +86,12 @@ sources/notices. If bundling CRT files, check the exact redistributable's
 terms and include applicable notices. Do not copy Qt developer tools or
 other unused dependencies into the portable package to fill missing text.
 
-For the new synthetic Deep Freeze icon use GPL-3.0-only per the fork's
+For the Deep Freeze kitten icon use GPL-3.0-only per the fork's
 licensing decision. In `NOTICES.md` name
 `program_info/io.github.BrainMcLore.DeepFreeze.svg` and
 `program_info/deepfreeze.ico` as fork assets separate from Prism artwork.
-Include their preferred editable sources and reproducible generation
+Both are generated from `program_info/deepfreeze-kitten.png` by
+`qa/deep-freeze/generate_icon.py`. Include their preferred editable sources and reproducible generation
 steps in the corresponding source. Do not represent a source SVG as
 proof that a separately generated ICO is derived byte-for-byte from it:
 record the actual generation recipe, dependencies and asset hashes.

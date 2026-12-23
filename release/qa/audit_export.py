@@ -141,7 +141,7 @@ def inspect(records, *, baseline_only):
             workstation.add(name)
         if name in {"LICENSE","COPYING.md","release/BASELINE.json","README.md","CMakeLists.txt",
                     "program_info/deepfreeze.ico","program_info/io.github.BrainMcLore.DeepFreeze.svg",
-                    "qa/deep-freeze/GenerateArt.cpp"} or name.startswith(".github/workflows/"):
+                    "qa/deep-freeze/generate_icon.py"} or name.startswith(".github/workflows/"):
             seen[name] = raw
     must(not sensitive, f"Possible credential pattern in {len(sensitive)} export member(s); no raw value reported")
     must(not workstation, f"Local workstation path in {len(workstation)} export member(s); no path reported")
@@ -155,11 +155,11 @@ def inspect(records, *, baseline_only):
          "The Java launcher exception text is missing")
     must(PIN.encode("ascii") in seen.get("release/BASELINE.json", b""), "The official source pin/release baseline is missing")
     branding = {
-        "program_info/deepfreeze.ico": "adc28a9be314f8eb1ee9578491f73489265d14385ab42ce0935e8c3c6c73ec1d",
-        "program_info/io.github.BrainMcLore.DeepFreeze.svg": "042978167a9ce20f95887222aeffd9d00d221ce90604a38cfad03f75af170bcf",
+        "program_info/deepfreeze.ico": "5115ab74bf97ba26b68bb11a6327b7f0f5c3962256a9ef5b2fe1f8b80d6e24d0",
+        "program_info/io.github.BrainMcLore.DeepFreeze.svg": "b67fa4bd0b1041959421544a1f0b6412ba3cf45e10311597a2dd75ccad0ae234",
     }
     must(all(hashlib.sha256(seen.get(path, b"")).hexdigest() == sha for path, sha in branding.items())
-         and b"deepfreeze.ico" in seen.get("qa/deep-freeze/GenerateArt.cpp", b""),
+         and b"deepfreeze.ico" in seen.get("qa/deep-freeze/generate_icon.py", b""),
          "Branding bytes or preferred editable source differ from the reviewed fork assets")
     workflows = {x:v for x,v in seen.items() if x.startswith(".github/workflows/")}
     if baseline_only:

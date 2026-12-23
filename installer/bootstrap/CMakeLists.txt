@@ -13,11 +13,12 @@ if(NOT EXISTS "${DEEP_FREEZE_BOOTSTRAP_BLOB}" OR NOT EXISTS "${DEEP_FREEZE_BOOTS
 endif()
 file(TO_CMAKE_PATH "${DEEP_FREEZE_BOOTSTRAP_BLOB}" _blob)
 file(TO_CMAKE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../setup.manifest" _manifest)
+file(TO_CMAKE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../../program_info/deepfreeze.ico" _icon)
 configure_file("${DEEP_FREEZE_BOOTSTRAP_PIN_HEADER}" "${CMAKE_CURRENT_BINARY_DIR}/BootstrapPin.h" COPYONLY)
 file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/bootstrap.rc" CONTENT
-    "#include <windows.h>\n1 RT_MANIFEST \"${_manifest}\"\n401 RCDATA \"${_blob}\"\n")
+    "#include <windows.h>\n1 RT_MANIFEST \"${_manifest}\"\nIDI_ICON1 ICON \"${_icon}\"\n401 RCDATA \"${_blob}\"\n")
 set_source_files_properties("${CMAKE_CURRENT_BINARY_DIR}/bootstrap.rc" PROPERTIES
-    OBJECT_DEPENDS "${_blob};${_manifest}")
+    OBJECT_DEPENDS "${_blob};${_manifest};${_icon}")
 add_executable(DeepFreezeSetupBootstrap WIN32 SetupBootstrap.cpp "${CMAKE_CURRENT_BINARY_DIR}/bootstrap.rc")
 set_target_properties(DeepFreezeSetupBootstrap PROPERTIES MSVC_RUNTIME_LIBRARY "MultiThreaded"
     OUTPUT_NAME "DeepFreezeSetup")

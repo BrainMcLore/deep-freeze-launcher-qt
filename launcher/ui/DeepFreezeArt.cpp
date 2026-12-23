@@ -431,37 +431,3 @@ QIcon DeepFreezeArt::glyph(Glyph kind, const QColor& color, qreal dpr)
     QPixmapCache::insert(cacheKey, pix);
     return QIcon(pix);
 }
-
-QPixmap DeepFreezeArt::logo(int logicalSize, qreal dpr)
-{
-    if (logicalSize < 1)
-        return {};
-    dpr = qBound(1., dpr, 6.);
-    const auto key = QStringLiteral("deep-freeze/crystal/%1/%2").arg(logicalSize).arg(dpr);
-    QPixmap result;
-    if (QPixmapCache::find(key, &result))
-        return result;
-    result = QPixmap(pixels({ logicalSize, logicalSize }, dpr));
-    result.fill(Qt::transparent);
-    {
-        QPainter painter(&result);
-        painter.setRenderHint(QPainter::Antialiasing);
-        painter.setPen(Qt::NoPen);
-        painter.scale(result.width() / 32., result.height() / 32.);
-        const auto face = [&painter](const QColor& c, QPoint a, QPoint b, QPoint d) {
-            painter.setBrush(c);
-            painter.drawPolygon(QPolygon({ a, b, d }));
-        };
-        face(QColor(193,253,255), {16,1}, {2,10}, {16,13});
-        face(QColor(91,229,244), {16,1}, {30,10}, {16,13});
-        face(QColor(53,211,239), {2,10}, {16,13}, {9,22});
-        face(QColor(33,147,213), {2,10}, {2,21}, {9,22});
-        face(QColor(45,180,228), {9,22}, {16,13}, {16,31});
-        face(QColor(22,119,189), {2,21}, {9,22}, {16,31});
-        face(QColor(55,157,237), {30,10}, {16,13}, {16,31});
-        face(QColor(60,94,189), {30,10}, {30,21}, {16,31});
-    }
-    result.setDevicePixelRatio(dpr);
-    QPixmapCache::insert(key, result);
-    return result;
-}

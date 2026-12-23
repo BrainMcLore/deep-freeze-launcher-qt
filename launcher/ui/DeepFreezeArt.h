@@ -12,5 +12,4 @@ namespace DeepFreezeArt {
 enum class Glyph { Grid, List, Search, Import, Play, Create, Log, Settings, Mods, Edit, Folder, Account, Instances };
 QIcon glyph(Glyph kind, const QColor& color, qreal dpr);
 QPixmap cover(const QString& instanceId, const QSize& logicalSize, qreal dpr);
-QPixmap logo(int logicalSize, qreal dpr);
 }

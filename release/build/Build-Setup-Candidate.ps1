@@ -15,7 +15,7 @@ param(
     [Parameter(Mandatory)][ValidatePattern('^[0-9a-f]{64}$')][string]$LegalReceiptSha256,
     [Parameter(Mandatory)][string]$QtReceipt,
     [Parameter(Mandatory)][ValidatePattern('^[0-9a-f]{64}$')][string]$QtReceiptSha256,
-    [ValidatePattern('^(0|[1-9][0-9]{0,5})(\.(0|[1-9][0-9]{0,5})){2,3}$')][string]$PackageVersion='0.7.0',
+    [ValidatePattern('^(0|[1-9][0-9]{0,5})(\.(0|[1-9][0-9]{0,5})){2,3}$')][string]$PackageVersion='0.8.0',
     [string]$VsBuildTools=(Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Microsoft Visual Studio\2022\BuildTools')
 )
 $ErrorActionPreference='Stop'
